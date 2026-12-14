@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Shifa Family Clinic</title>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <div class="logo">
+                <div class="logo-icon">✚</div>
+                <div>
+                    <h2>Shifa</h2>
+                    <span>FAMILY CLINIC</span>
+                </div>
+            </div>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">
+                Join Shifa Family Clinic today.
+            </p>
+
+            <form id="registerForm" action="register.php" method="POST" novalidate>
+
+                <label>Full Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your full name">
+
+                <label>Email Address</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter your email">
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                    placeholder="Enter your phone number">
+
+                <label>Password</label>
+                <input type="password" id="password" name="password"
+                    placeholder="Create password">
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    name="confirmPassword" placeholder="Confirm your password">
+
+                <label>Register As</label>
+                <select name="role" id="role">
+                    <option value="">Select your role</option>
+                    <option value="patient">Patient</option>
+                </select>
+
+                <button type="submit">Create Account →</button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="../loginpage/login.html">Login Now</a>
+            </p>
+
+            <a href="../index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Custom Popup -->
+    <div id="alertPopup" class="alert-popup">
+
+        <div class="alert-box">
+
+            <div id="alertIcon" class="alert-icon"></div>
+
+            <h3 id="alertTitle">Notification</h3>
+
+            <p id="alertMessage"></p>
+
+            <div class="alert-actions">
+                <button type="button" id="alertClose">OK</button>
+                <button type="button" id="alertCancel" class="alert-cancel">
+                    Cancel
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="register.js"></script>
+
+</body>
+</html>

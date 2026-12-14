@@ -1,0 +1,534 @@
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #10282B;
+    --ink-soft: #4A6063;
+    --teal: #0B6E6E;
+    --teal-dark: #084F50;
+    --mist: #E6F1F0;
+    --paper: #FBFDFD;
+    --line: #D3E2E0;
+    --amber: #F2A93B;
+    --amber-dark: #D98D1C;
+    --ok: #1E8A55;
+
+    --font-head: Georgia, "Times New Roman", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--line);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+/* =========================
+   REGISTER CONTAINER
+========================= */
+
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.register-card {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 35px 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.logo-icon {
+    background: #087d78;
+    color: white;
+    font-size: 35px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    flex-shrink: 0;
+}
+
+.logo h2 {
+    font-size: 29px;
+    color: #142e30;
+}
+
+.logo span {
+    font-size: 12px;
+    color: #647779;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.register-card h1 {
+    text-align: center;
+    color: #142e30;
+    margin-bottom: 10px;
+    font-size: clamp(24px, 5vw, 30px);
+}
+
+.subtitle {
+    text-align: center;
+    color: #718080;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* =========================
+   FORM
+========================= */
+
+form label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #263b3d;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e1df;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+    color: #263b3d;
+    transition: 0.2s ease;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #087d78;
+    box-shadow: 0 0 0 3px rgba(8, 125, 120, 0.1);
+}
+
+form input::placeholder {
+    color: #9aa9aa;
+}
+
+/* =========================
+   REGISTER BUTTON
+========================= */
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #087d78;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #065e5a;
+}
+
+form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #718080;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.login-link a {
+    color: #087d78;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #087d78;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   CUSTOM ALERT POPUP
+========================= */
+
+.alert-popup {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 9999;
+
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+}
+
+.alert-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.alert-box {
+    background: #ffffff;
+
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px 25px;
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(20px) scale(0.95);
+    transition: 0.3s ease;
+
+    margin: auto;
+}
+
+.alert-popup.show .alert-box {
+    transform: translateY(0) scale(1);
+}
+
+/* =========================
+   POPUP ICON
+========================= */
+
+.alert-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* =========================
+   POPUP TEXT
+========================= */
+
+.alert-box h3 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    color: #1e293b;
+}
+
+.alert-box p {
+    margin: 0 0 22px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   POPUP ACTIONS
+========================= */
+
+.alert-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.alert-box button {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0f766e;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.alert-box button:hover {
+    opacity: 0.88;
+}
+
+.alert-box .alert-cancel {
+    background: #64748b;
+    display: none;
+}
+
+/* =========================
+   POPUP TYPES
+========================= */
+
+/* Success */
+
+.alert-popup.success .alert-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.alert-popup.success #alertClose {
+    background: #16a34a;
+}
+
+/* Error */
+
+.alert-popup.error .alert-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.alert-popup.error #alertClose {
+    background: #dc2626;
+}
+
+/* Warning */
+
+.alert-popup.warning .alert-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.alert-popup.warning #alertClose {
+    background: #d97706;
+}
+
+/* Information */
+
+.alert-popup.info .alert-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.alert-popup.info #alertClose {
+    background: #2563eb;
+}
+
+/* =========================
+   KEYBOARD ACCESSIBILITY
+========================= */
+
+.alert-actions button:focus-visible,
+form button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #111827;
+    outline-offset: 4px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .register-container {
+        padding: 25px 16px;
+    }
+
+    .register-card {
+        max-width: 480px;
+        padding: 32px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .register-container {
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+    .register-card {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 29px;
+        border-radius: 11px;
+    }
+
+    .logo h2 {
+        font-size: 25px;
+    }
+
+    .logo span {
+        font-size: 11px;
+    }
+
+    .register-card h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    form label {
+        font-size: 14px;
+        margin-top: 13px;
+    }
+
+    form input,
+    form select {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    form button {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .login-link {
+        font-size: 13px;
+    }
+
+    .alert-popup {
+        padding: 14px;
+    }
+
+    .alert-box {
+        max-width: 360px;
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .alert-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+    }
+
+    .alert-box h3 {
+        font-size: 21px;
+    }
+
+    .alert-box p {
+        font-size: 14px;
+    }
+
+    .alert-actions {
+        gap: 8px;
+    }
+
+    .alert-box button {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   SMALL HEIGHT SCREENS
+========================= */
+
+@media (max-height: 700px) {
+
+    .register-container {
+        align-items: flex-start;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

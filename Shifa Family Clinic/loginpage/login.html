@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Shifa Family Clinic</title>
+    
+    <link rel="icon" href="../favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+   
+    <!-- -----login container----- -->
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">
+                <div class="logo-icon">✚</div>
+                <div>
+                    <h2>Shifa</h2>
+                    <span>FAMILY CLINIC</span>
+                </div>
+            </div>
+
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Login to access your clinic account.</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <label>Login As</label>
+                <select id="role" required>
+                    <option value="">Select your role</option>
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                </select>
+
+                <button type="submit">Login →</button>
+
+            </form>
+
+            <p class="register">
+                Don't have an account?
+                <a href="../registerpage/register.html">Register Now</a>
+            </p>
+
+            <a href="../index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+    <!-- Custom Alert Popup -->
+    <div id="alertPopup" class="alert-popup">
+        <div class="alert-box">
+            <div id="alertIcon" class="alert-icon"></div>
+            <h3 id="alertTitle">Notification</h3>
+            <p id="alertMessage"></p>
+            <button type="button" id="alertClose">OK</button>
+        </div>
+     </div>
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

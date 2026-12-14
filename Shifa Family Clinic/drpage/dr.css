@@ -1,0 +1,199 @@
+/* Extra styles for the doctor page. Base look comes from ../ptpage/pt.css */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #cfe3e0;
+  background: #fff;
+  color: #1b4f4b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.chip:hover { border-color: #1b6f69; }
+
+.chip.active {
+  background: #1b6f69;
+  border-color: #1b6f69;
+  color: #fff;
+}
+
+.search-input {
+  font: inherit;
+  font-size: 14px;
+  min-width: 260px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #cfe3e0;
+  background: #fff;
+  color: #17302e;
+}
+
+.search-input:focus {
+  outline: 2px solid rgba(27, 111, 105, 0.3);
+  border-color: #1b6f69;
+}
+
+.patient-cell strong { display: block; }
+.patient-cell span {
+  display: block;
+  font-size: 12px;
+  color: #6b7f7d;
+  margin-top: 2px;
+}
+
+.reason-cell { max-width: 260px; word-break: break-word; }
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.act-btn {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+
+.act-btn:hover { filter: brightness(0.95); }
+.act-btn:active { transform: scale(0.97); }
+
+.act-accept { background: #dff4e8; color: #17794a; }
+.act-reject { background: #fde7e7; color: #b42b2b; }
+
+/* Dialog */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 40, 38, 0.55);
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal-card h3 { margin: 0 0 6px; font-size: 22px; }
+
+.modal-summary {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #5d716f;
+}
+
+.modal-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.modal-card label small { font-weight: 400; color: #6b7f7d; }
+
+.modal-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 1px solid #cfe3e0;
+  border-radius: 12px;
+  resize: vertical;
+}
+
+.modal-card textarea:focus {
+  outline: 2px solid rgba(27, 111, 105, 0.3);
+  border-color: #1b6f69;
+}
+
+.modal-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b42b2b;
+}
+
+.modal-error[hidden] { display: none; }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-cancel,
+.modal-confirm {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.modal-cancel { background: #eef3f2; color: #29423f; }
+.modal-confirm { background: #1b6f69; color: #fff; }
+.modal-confirm.is-reject { background: #c0392b; }
+.modal-confirm:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  z-index: 120;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: #1b6f69;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: #c0392b; }
+
+@media (max-width: 700px) {
+  .search-input { width: 100%; min-width: 0; }
+}
